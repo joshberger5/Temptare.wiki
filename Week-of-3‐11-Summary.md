@@ -16,5 +16,5 @@ How I want to model my video game:
 * Maybe add options customizations for the user's gun, bullet colors, movement speed, etc.
 * ...
 
-I wrote my literature review on 
+I mentioned using my game to teach gun safety in my Literature Review. I referenced an article by Bridges et al. (Reference 14), in this article the authors showed participants videos of hunting situations where there may or may not be a deer to shoot at and the participant was asked whether or not they would pull the trigger. Their responses were compared to whether or not it was safe to shoot in the situation. This brought awareness to the necessity for training hunters when and when not to shoot in deer hunting situations in order to prevent accidental shootings, which occur approximately 20 times a year in the United States. My game could be used to illustrate the difficulty law enforcement have when responding to shootings and the necessity to ensure adequate training for them as well as anyone else who carries.
 
