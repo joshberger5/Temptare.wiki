@@ -19,3 +19,9 @@ How I want to model my video game:
 ### Gun Safety:
 I mentioned using my game to teach gun safety in my Literature Review. I referenced an article by Bridges et al. (Reference 14), in this article the authors showed participants videos of hunting situations where there may or may not be a deer to shoot at and the participant was asked whether or not they would pull the trigger. Their responses were compared to whether or not it was safe to shoot in the situation. This brought awareness to the necessity for training hunters when and when not to shoot in deer hunting situations in order to prevent accidental shootings, which occur approximately 20 times a year in the United States. My game could be used to illustrate the difficulty law enforcement have when responding to shootings and the necessity to ensure adequate training for them as well as anyone else who carries.
 
+## Updates 3-13
+### Range Scene
+I was able to disable the effect of the VR headset's positional movement on the camera by:
+* Setting the XR Origin's Tracking Origin Mode to Device, leaving Camera Y Offset at 1.1176 (I might change that value later).
+* 
+
