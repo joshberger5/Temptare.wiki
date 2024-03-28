@@ -66,8 +66,32 @@
   - left leg
 - each cube had to have a tag (target or friendly) and a box collider for the bullet collision to work
 
-### CameraDirectionChanger
+### Target 
+- Red cube
 - has a box collider
+- tag = target
+- currently increases the score when shot
+
+### Friendly
+- Green cube 
+- has a box collider
+- tag = friendly
+- currently decreases the score when shot
+
+### Pole
+- pole to hold up the targets, with varying heights
+
+### CameraDirectionChanger
+- when the camera collides with this, the camera's direction is set to this' direction 
+- transparent
+- has a box collider
+- tag = CameraDirectionChanger
+
+### CameraStopper
+- when the camera collides with this, the camera's direction is set to this' direction 
+- transparent
+- has a box collider
+- tag = CameraDirectionChanger
 
 ## VR Scene
 ### XR (container)
@@ -77,11 +101,13 @@
   - purpose is to transform objects and trackable features to their final position, orientation, and scale in the Unity scene
   - specifies an origin, a camera floor offset object, and a camera
 
-
 ## Training Course:
-### Wall
+### Walls
 - for the most part blank white cube with a height of 2 units, varying lengths, and a width of 0.25 of a unit
 - each wall has a box collider
+
+### Ground
+- just a green plane object
 
 ## Unity Overview
 ### Collisions
