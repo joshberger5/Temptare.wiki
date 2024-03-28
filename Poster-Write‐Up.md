@@ -45,6 +45,22 @@
 - that's why I scrapped camera collisions and am making the user move along a track
 
 ## Prefabs
+### Bullet
+- sphere gameobject
+- sphere collider
+- rigidbody
+- 9 different color options
+  - red
+  - orange
+  - yellow
+  - green
+  - cyan
+  - blue
+  - purple
+  - violet
+  - white
+- holds the projectile script
+
 ### Blaster:
 - charcoal grey
 - resembles an umbrella handle
@@ -72,6 +88,7 @@
   - right leg
   - left leg
 - each cube had to have a tag (target or friendly) and a box collider for the bullet collision to work
+- two different types: Body F and Body T
 
 ### Target 
 - red cube
