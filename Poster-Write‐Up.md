@@ -1,5 +1,4 @@
 # Seminar Project Description
-
 ## Code
 ### LaunchProjectile.cs (blaster)
 - instantiates a projectilePrefab (bullet) at the startpoint position and rotation
@@ -92,6 +91,12 @@
 - transparent
 - has a box collider
 - tag = CameraDirectionChanger
+
+### ScoreUI
+- canvas
+- has two TextMeshPro objects
+- the top says, "SCORE"
+- the bottom displays the score
 
 ## VR Scene
 ### XR (container)
