@@ -1,4 +1,11 @@
 # Seminar Project Description
+# Rudimentary Scene Overview (middle picture in the poster)
+1. The user’s spawn point.
+2. A wall blocking the user from the scene. When the user picks up a blaster and shoots the wall, the wall disappears and the user’s begins moving forwards.
+3. When the user collides with the (invisible) box, they begin to move to the left towards location 4.
+4. When the user collides with this box, their movement stops and they can shoot the targets located ahead of them.
+5. The green targets are friendly targets and shooting them ends the game. The red target is a hostile target and shooting it increases the score.
+
 ## Code
 ### LaunchProjectile.cs (blaster)
 - instantiates a projectilePrefab (bullet) at the startpoint position and rotation
