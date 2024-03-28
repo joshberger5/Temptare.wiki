@@ -39,7 +39,8 @@
 
 ## Prefabs
 ### Blaster:
-- looks like an umbrella handle
+- charcoal grey
+- resembles an umbrella handle
 - mesh was taken from the Unity VR (Core) Template in Unity Hub
 - there is an attach point at the base of the handle where the user will hold it in their hand
 - there is a spawn point (Start_Point) for the projectile (bullet)
@@ -50,11 +51,11 @@
 
 ### Barricade (unused)
 - I made a barricade to resemble the Call of Duty: WWII firing range, when I was going to do camera collisions
-- its basically 4 walls, with a height of half of the camera's y-position
+- its basically 4 white walls, with a height of half of the camera's y-position
 - each wall has a box collider
 
 ### Body
-- resembles a cardboard cutout of a person 
+- resembles a (red or green) cardboard cutout of a person 
 - 7 cubes:
   - head
   - torso
@@ -66,13 +67,13 @@
 - each cube had to have a tag (target or friendly) and a box collider for the bullet collision to work
 
 ### Target 
-- Red cube
+- red cube
 - has a box collider
 - tag = target
 - currently increases the score when shot
 
 ### Friendly
-- Green cube 
+- green cube 
 - has a box collider
 - tag = friendly
 - currently decreases the score when shot
@@ -93,8 +94,8 @@
 - tag = CameraDirectionChanger
 
 ### ScoreUI
-- canvas
-- has two TextMeshPro objects
+- transparent canvas
+- has two TextMeshPro objects with white text
 - the top says, "SCORE"
 - the bottom displays the score
 
