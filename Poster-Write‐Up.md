@@ -133,3 +133,8 @@
 	- Is Kinematic == disabled means collisions and joints do affect the rigidbody
 - trigger colliders don't cause collisions, detect colliders, call functions to initiate events 
 
+## Materials
+### Grass Green
+### Light Green
+### Transparent
+### Red
