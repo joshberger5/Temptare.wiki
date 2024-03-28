@@ -1,5 +1,5 @@
 # Seminar Project Description
-# Rudimentary Scene Overview (middle picture in the poster)
+## Rudimentary Scene Overview (middle picture in the poster)
 1. The user’s spawn point.
 2. A wall blocking the user from the scene. When the user picks up a blaster and shoots the wall, the wall disappears and the user’s begins moving forwards.
 3. When the user collides with the (invisible) box, they begin to move to the left towards location 4.
