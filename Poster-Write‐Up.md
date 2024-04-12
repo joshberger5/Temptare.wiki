@@ -1,15 +1,37 @@
 # Seminar Project Description
-## Rudimentary Scene Overview (middle picture in the poster)
-1. The user’s spawn point.
-2. A wall blocking the user from the scene. When the user picks up a blaster and shoots the wall, the wall disappears and the user’s begins moving forwards.
-3. When the user collides with the (invisible) box, they begin to move to the left towards location 4.
-4. When the user collides with this box, their movement stops and they can shoot the targets located ahead of them.
-5. The green targets are friendly targets and shooting them ends the game. The red target is a hostile target and shooting it increases the score.
+### Definitions
+* GameObject - the fundamental objects in Unity that represent characters, props and scenery
+* Prefab - a template from which you can create new GameObject instances in the scene
+* Component - the functional pieces of every GameObject
+
+These definitions are from Docs.Unity3D.com.
 
 ## Code
 ### LaunchProjectile.cs (blaster)
-- instantiates a projectilePrefab (bullet) at the startpoint position and rotation
-- holds the static score, can increment/decrement and display it
+Variables
+* projectilePrefab - sets the prefab to be used for the projectile, the Bullet prefab is currently used for every scene
+* scoreKeeper - the GameObject that displays the score
+* localScore - the score for the Range scene
+* wasAimingAtFriendly - holds whether the player was aiming at a friendly target in the last frame
+* isHeld - tells if the GameObject that has the script attached is being held by the user
+
+Methods
+* FixedUpdate
+  * runs every frame
+  * checks if the user is aiming at a friendly target and counts if they are doing so
+  * checks if the user is aiming at themself, if so, switches scenes
+* pickedUp
+  * switches isHeld to true
+  * is called when the user picks up the GameObject containing this script
+* putDown
+  * switches isHeld to false
+  * is called when the user drops the GameObject containing this script
+* getIsHeld
+  * returns isHeld
+* Fire
+  * spawns the projectile
+* Update
+  * displays the score on the scoreKeeper
 
 ### Projectile.cs (bullet)
 - controls the speed
