@@ -3,19 +3,22 @@
 * GameObject - the fundamental objects in Unity that represent characters, props and scenery
 * Prefab - a template from which you can create new GameObject instances in the scene
 * Component - the functional pieces of every GameObject
+* Rigidbody - provides a physics-based way to control the movement and position of a GameObject
 
 These definitions are from Docs.Unity3D.com.
 
 ## Code
 ### LaunchProjectile.cs (blaster)
-Variables
+Contains the mechanics for the blasters: spawning projectiles, keeping score, checking aim
+
+**Variables:**
 * projectilePrefab - sets the prefab to be used for the projectile, the Bullet prefab is currently used for every scene
 * scoreKeeper - the GameObject that displays the score
 * localScore - the score for the Range scene
 * wasAimingAtFriendly - holds whether the player was aiming at a friendly target in the last frame
 * isHeld - tells if the GameObject that has the script attached is being held by the user
 
-Methods
+**Methods:**
 * FixedUpdate
   * runs every frame
   * checks if the user is aiming at a friendly target and counts if they are doing so
@@ -39,6 +42,27 @@ Methods
 - moves forward until a collision
 - destroys on a collision and changes the score if a target was hit
 
+**Variables:**
+* speed
+  * holds the speed the projectile should move
+* colors
+  * the array of potential colors for the projectile
+* renderer
+  * the projectile's renderer
+* rb
+  * the projectile's RigidBody
+* warning
+  * a warning display object
+
+**Methods:**
+* Start
+  * runs before the first frame
+  * initializes rb
+  * makes the projectile ignore collisions with objects with certain tags
+* ignoreCollisions
+  * the helper method to ignore collisions
+
+
 ### FollowCamera.cs (score)
 - makes the object perpetually stay in front and face the camera
 
@@ -52,6 +76,30 @@ Methods
   - a tag is an identification name for an object
   - CameraDirectionChanger changes the direction (grabs the direction of the collided object)
   - CameraStopper stops the camera's movement in the position it is currently at
+
+### PersistentVarHolder.cs
+
+### BeenShot.cs
+
+### FlipBodies.cs
+
+### FlipBodyUp.cs
+
+### RaiseBodies.cs
+
+### RaiseBodyUp.cs
+
+### ScenePicker.cs
+
+### SelfHarmHandlerPos.cs
+
+### RangeReset.cs
+
+### TrainingCourseReset.cs
+
+### DisplayAimedAtFriendly.cs
+
+### DisplayFinalScore.cs
 
 ### CameraCol.cs (not used anymore)
 - holds a list of tags for objects the camera should collide with
