@@ -133,6 +133,10 @@ Contains the mechanics for the blasters: spawning projectiles, keeping score, ch
 * aimedAtFriendlyCount
   * holds the number of times the user aimed at friendly targets, which should keep its value from scene to scene
 
+**Methods:**
+* Awake
+  * makes sure there is only one instance of this class
+
 ### BeenShot.cs
 
 ### FlipBodies.cs
