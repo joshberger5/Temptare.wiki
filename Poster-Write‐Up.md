@@ -20,64 +20,118 @@ Contains the mechanics for the blasters: spawning projectiles, keeping score, ch
 
 **Methods:**
 * FixedUpdate
-  * runs every frame
-  * checks if the user is aiming at a friendly target and counts if they are doing so
-  * checks if the user is aiming at themself, if so, switches scenes
+  * Runs every frame
+  * Checks if the user is aiming at a friendly target and counts if they are doing so
+  * Checks if the user is aiming at themself, if so, switches scenes
 * pickedUp
-  * switches isHeld to true
-  * is called when the user picks up the GameObject containing this script
+  * Switches isHeld to true
+  * Is called when the user picks up the GameObject containing this script
 * putDown
-  * switches isHeld to false
-  * is called when the user drops the GameObject containing this script
+  * Switches isHeld to false
+  * Is called when the user drops the GameObject containing this script
 * getIsHeld
-  * returns isHeld
+  * Returns isHeld
 * Fire
-  * spawns the projectile
+  * Spawns the projectile
 * Update
-  * displays the score on the scoreKeeper
+  * Displays the score on the scoreKeeper
 
 ### Projectile.cs (bullet)
-- controls the speed
-- holds an array of colors and randomly assigns one
-- moves forward until a collision
-- destroys on a collision and changes the score if a target was hit
+- Controls the mechanics for the projectiles once they are spawned
 
 **Variables:**
 * speed
-  * holds the speed the projectile should move
+  * Holds the speed the projectile should move
 * colors
-  * the array of potential colors for the projectile
+  * The array of potential colors for the projectile
 * renderer
-  * the projectile's renderer
+  * The projectile's renderer
 * rb
-  * the projectile's RigidBody
+  * The projectile's RigidBody
 * warning
-  * a warning display object
+  * A warning display object
 
 **Methods:**
 * Start
-  * runs before the first frame
-  * initializes rb
-  * makes the projectile ignore collisions with objects with certain tags
+  * Runs before the first frame
+  * Initializes rb
+  * Makes the projectile ignore collisions with objects with certain tags
 * ignoreCollisions
-  * the helper method to ignore collisions
+  * The helper method to ignore collisions
+* FixedUpdate
+  * Moves the projectile forwards
+* OnCollisionEnter
+  * Handles what happens when the projectile collides with an object it isn't ignoring
+  * If the projectile hits a hostile target, then it increases the score by one
+    * If the user is not in the Range scene, then it increases the score that keeps its value from scene to scene
+    * If they are, it increases the score that does not roll over to the next scene
+  * If the projectile hits a friendly target, it does on of two things
+    * If the user is not in the Range scene, it switches the scene
+    * If the are, it displays a warning
+  * Finally, if the projectile hits a ScenePicker (an object similar to a hyperlink), then it switches to the corresponding scene
 
 
 ### FollowCamera.cs (score)
-- makes the object perpetually stay in front and face the camera
+- Makes the object perpetually stay in front and face the camera, this class was made to display the score in front of the user's face
+
+**Variables:**
+* camera
+  * The camera to follow
+
+**Methods:**
+* Update
+  * Sets the object's position to be a little further forward than the camera
+  * Sets the object's rotation to be looking at the camera 
 
 ### StartMovement.cs (red wall)
-- on a collision (with a bullet), initiates the camera's movement
+- When this object collides with another object, it starts the camera's movement
+
+**Variables:**
+* camera
+  * The camera to follow
+
+**Methods:**
+* OnCollisionEnter
+  * Calls the camera's Move method
 
 ### CameraMovement.cs
-- holds whether the camera's movement has been initiated
-  - if so, moves the camera in a certain direction (default is forwards)
-- when the camera collides with certain objects of certain tags, change an aspect of the camera
-  - a tag is an identification name for an object
-  - CameraDirectionChanger changes the direction (grabs the direction of the collided object)
-  - CameraStopper stops the camera's movement in the position it is currently at
+- Moves the camera and decides an action to perform when the camera collides with specific objects
+
+**Variables:**
+* move
+  * Holds whether the camera should move or not
+* moveDirection
+  * Holds the direction the camera should move
+* moveAmount
+  * Holds the amount the camera should move each frame
+* blasters
+  * An array of the blasters in the scene
+
+**Methods:**
+* Move
+  * Sets move to true
+* Update
+  * If move is true
+    * Moves the camera the specified amount and direction
+    * And checks if the user is holding at least one blaster
+* OnTriggerEnter
+ * Holds the actions to perform on collision
+    * If the camera hits a CameraDirectionChanger, it changes moveDirection to the direction the CameraDirectionChanger is facing
+    * If the camera hits a CameraStopper, it stops the camera
+    * If the camera hits a CameraBodyFlipper, it flips up the nearby bodies
+    * If the camera hits a CameraBodyRaiser, it moves the nearby bodies above ground
+    * If the Camera hits a CameraWinInvoker, it loads the Win scene
 
 ### PersistentVarHolder.cs
+- Holds the variables that should keep their values from scene to scene
+
+**Variables:**
+* Instance
+  * a static Instance of the class to hold the variables
+* score
+  * holds the score, which should keep its value from scene to scene
+* aimedAtFriendlyCount
+  * holds the number of times the user aimed at friendly targets, which should keep its value from scene to scene
 
 ### BeenShot.cs
 
