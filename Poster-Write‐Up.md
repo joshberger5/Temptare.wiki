@@ -150,19 +150,21 @@ Holds whether the friendly target has been shot already in order to display the 
 * getBeenShot
   * Returns beenShot, since it is a private boolean
 
-### FlipBodies.cs
+### FlipBodies.cs (CameraBodyFlipper)
 Sets flip to true in FlipBodyUp.cs for each body in the given array
+
+Used by a CameraBodyFlipper to flip nearby bodies when the user gets near them
 
 **Variables:**
 * bodies 
-  * the array of bodies to flip
+  * the array of bodies (targets) to flip
 
 **Methods:**
 * flip
-  * sets flip in each body's attached FlipBodyUp.cs to true
+  * sets flip in each target's attached FlipBodyUp.cs to true
 
 ### FlipBodyUp.cs
-Flips the body up
+Flips the body (target) up
 
 **Variables:**
 * flip
@@ -172,21 +174,68 @@ Flips the body up
 * Update
   * rotates the body from 0 degrees to 90 degrees over time
 
-### RaiseBodies.cs
+### RaiseBodies.cs (CameraBodyRaiser)
+Sets raise to true in RaiseBodyUp.cs for each body in the given array
+
+Used by a CameraBodyRaiser to raise nearby bodies when the user gets near them
+
+**Variables:**
+* bodies
+  * the array of bodies (targets) to raise
+
+**Methods:**
+* raise
+  * sets raise ain each target's attached RaiseBodyUp.cs to true
 
 ### RaiseBodyUp.cs
+Raises the body (target) up
+
+**Variables:**
+* raise
+  * holds whether the body should be raised up
+
+**Methods:**
+* Update
+  * moves the body to be fully above ground, rather than hidden under the ground
 
 ### ScenePicker.cs
+On collision with a bullet, load the corresponding scene
+
+**Variables:**
+* scene
+  * holds the name of the scene to go to 
+
+**Methods:**
+* OnCollisionEnter
+  * when the object is shot by a bullet, goes to the corresponding scene
 
 ### SelfHarmHandlerPos.cs
+Makes the SelfHarmHandler follow the camera
+
+**Variables:**
+* camera
+  * the camera to follow
+
+**Methods:**
+* Start
+  * Makes the top of the SelfHarmHandler to be located at the user's head
+  * Makes the back of the SelfHarmHandler's height to be from the user's head to the ground
+  * repostions the back of the SelfHarmHandler
+* Update
+  * Makes the SelfHarmHandler's x and z positions mirror the camera
+  * Makes the SelfHarmHandler face the same direction as the camera
 
 ### RangeReset.cs
+Resets the Range's score when the scene is loaded
 
 ### TrainingCourseReset.cs
+Resets the score and number of times the player aimed at a friendly target on startup of the TrainingCourse scene
 
 ### DisplayAimedAtFriendly.cs
+Adds the number of times the user aimed at friendly targets to the message the script is attached to
 
 ### DisplayFinalScore.cs
+Adds the score to the message the script is attached to
 
 ### CameraCol.cs (not used anymore)
 - holds a list of tags for objects the camera should collide with
@@ -203,20 +252,7 @@ Flips the body up
 
 ## Prefabs
 ### Bullet
-- sphere gameobject
-- sphere collider
-- rigidbody
-- 9 different color options
-  - red
-  - orange
-  - yellow
-  - green
-  - cyan
-  - blue
-  - purple
-  - violet
-  - white
-- holds the projectile script
+- a spherical GameObject that is spawned by the Blaster
 
 ### Blaster:
 - charcoal grey
@@ -229,9 +265,8 @@ Flips the body up
 - has the LaunchProjectile script attached
 - is an XR grab interactable, so the user can equip it
 
-### Barricade (unused)
-- I made a barricade to resemble the Call of Duty: WWII firing range, when I was going to do camera collisions
-- its basically 4 white walls, with a height of half of the camera's y-position
+### Barricade
+- 4 white walls to surround the user, with a height of half of the camera's y-position
 - each wall has a box collider
 
 ### Body
@@ -245,7 +280,7 @@ Flips the body up
   - right leg
   - left leg
 - each cube had to have a tag (target or friendly) and a box collider for the bullet collision to work
-- two different types: Body F and Body T
+- two different types: Body F (green) and Body T (red)
 
 ### Target 
 - red cube
@@ -263,22 +298,48 @@ Flips the body up
 - pole to hold up the targets, with varying heights
 
 ### CameraDirectionChanger
-- when the camera collides with this, the camera's direction is set to this' direction 
+- when the camera collides with this, the camera's direction is set to the direction of this object
 - transparent
 - has a box collider
 - tag = CameraDirectionChanger
 
 ### CameraStopper
-- when the camera collides with this, the camera's direction is set to this' direction 
+- when the camera collides with this, the camera's movement is stopped
 - transparent
 - has a box collider
-- tag = CameraDirectionChanger
+- tag = CameraStopper
+
+### CameraBodyFlipper
+- when the camera collides with this, the nearby bodies (targets) are flipped up
+- transparent
+- has a box collider
+- tag = CameraBodyFlipper
+
+### CameraBodyRaiser
+- when the camera collides with this, the nearby bodies (targets) are raised up
+- transparent
+- has a box collider
+- tag = CameraBodyRaiser
+
+### CameraWinInvoker
+- when the camera collides with this, the Win scene is loaded
+- transparent
+- has a box collider
+- tag = CameraWinInvoker
 
 ### ScoreUI
 - transparent canvas
 - has two TextMeshPro objects with white text
 - the top says, "SCORE"
 - the bottom displays the score
+
+### SelfHarmHandler
+- a transparent object that is directly behind the user so if they aim at themself, it can be detected
+- if it is aimed at, the SuicidePrevention scene is loaded
+
+### WarningCanvas
+- a message telling the user not to shoot friendly targets
+- spawned above a freindly target if the user shoots it in the Range Scene
 
 ## VR Scene
 ### XR (container)
@@ -289,12 +350,7 @@ Flips the body up
   - specifies an origin, a camera floor offset object, and a camera
 
 ## Training Course:
-### Walls
-- for the most part blank white cube with a height of 2 units, varying lengths, and a width of 0.25 of a unit
-- each wall has a box collider
 
-### Ground
-- just a green plane object
 
 ## Unity Overview
 ### Collisions
