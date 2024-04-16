@@ -37,7 +37,7 @@ Contains the mechanics for the blasters: spawning projectiles, keeping score, ch
   * Displays the score on the scoreKeeper
 
 ### Projectile.cs (bullet)
-- Controls the mechanics for the projectiles once they are spawned
+Controls the mechanics for the projectiles once they are spawned
 
 **Variables:**
 * speed
@@ -72,7 +72,7 @@ Contains the mechanics for the blasters: spawning projectiles, keeping score, ch
 
 
 ### FollowCamera.cs (score)
-- Makes the object perpetually stay in front and face the camera, this class was made to display the score in front of the user's face
+Makes the object perpetually stay in front and face the camera, this class was made to display the score in front of the user's face
 
 **Variables:**
 * camera
@@ -84,7 +84,7 @@ Contains the mechanics for the blasters: spawning projectiles, keeping score, ch
   * Sets the object's rotation to be looking at the camera 
 
 ### StartMovement.cs (red wall)
-- When this object collides with another object, it starts the camera's movement
+When this object collides with another object, it starts the camera's movement
 
 **Variables:**
 * camera
@@ -95,7 +95,7 @@ Contains the mechanics for the blasters: spawning projectiles, keeping score, ch
   * Calls the camera's Move method
 
 ### CameraMovement.cs
-- Moves the camera and decides an action to perform when the camera collides with specific objects
+Moves the camera and decides an action to perform when the camera collides with specific objects
 
 **Variables:**
 * move
@@ -123,7 +123,7 @@ Contains the mechanics for the blasters: spawning projectiles, keeping score, ch
     * If the Camera hits a CameraWinInvoker, it loads the Win scene
 
 ### PersistentVarHolder.cs
-- Holds the variables that should keep their values from scene to scene
+Holds the variables that should keep their values from scene to scene
 
 **Variables:**
 * Instance
@@ -137,11 +137,40 @@ Contains the mechanics for the blasters: spawning projectiles, keeping score, ch
 * Awake
   * makes sure there is only one instance of this class
 
-### BeenShot.cs
+### BeenShot.cs (Friendly Target)
+Holds whether the friendly target has been shot already in order to display the warning only one time for each friendly target in the Range scene
+
+**Variables:**
+* beenShot
+  * Tells whether the object has been shot yet or not
+
+**Methods:**
+* setBeenShot
+  * Sets beenShot to true
+* getBeenShot
+  * Returns beenShot, since it is a private boolean
 
 ### FlipBodies.cs
+Sets flip to true in FlipBodyUp.cs for each body in the given array
+
+**Variables:**
+* bodies 
+  * the array of bodies to flip
+
+**Methods:**
+* flip
+  * sets flip in each body's attached FlipBodyUp.cs to true
 
 ### FlipBodyUp.cs
+Flips the body up
+
+**Variables:**
+* flip
+  * holds whether the body should flip
+
+**Methods:**
+* Update
+  * rotates the body from 0 degrees to 90 degrees over time
 
 ### RaiseBodies.cs
 
