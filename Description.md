@@ -137,7 +137,7 @@ Holds the variables that should keep their values from scene to scene
 * Awake
   * makes sure there is only one instance of this class
 
-### BeenShot.cs (Friendly Target)
+### [BeenShot](https://github.com/joshberger5/Temptare/blob/second/Assets/BeenShot.cs) (Friendly Target)
 Holds whether the friendly target has been shot already in order to display the warning only one time for each friendly target in the Range scene
 
 **Variables:**
